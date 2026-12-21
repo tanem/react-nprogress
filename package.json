@@ -1,6 +1,6 @@
 {
   "name": "@tanem/react-nprogress",
-  "version": "7.1.16",
+  "version": "7.1.17",
   "description": "A React primitive for building slim progress bars.",
   "type": "commonjs",
   "exports": {
