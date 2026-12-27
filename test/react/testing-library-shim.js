@@ -8,8 +8,15 @@
 const path = require('path')
 
 const testDir = path.join(__dirname, process.env.REACT_VERSION)
+// Resolve package.json rather than the package name: moduleNameMapper maps
+// `@testing-library/react` to this shim, and Jest 30.5 applies that mapping to
+// require.resolve calls too, so resolving the package name returns this file.
 const testingLibrary = require(
-  require.resolve('@testing-library/react', { paths: [testDir] }),
+  path.dirname(
+    require.resolve('@testing-library/react/package.json', {
+      paths: [testDir],
+    }),
+  ),
 )
 const { renderHook } = require(
   require.resolve('@testing-library/react-hooks', { paths: [testDir] }),
