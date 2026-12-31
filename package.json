@@ -1,6 +1,6 @@
 {
   "name": "@tanem/react-nprogress",
-  "version": "7.1.17",
+  "version": "7.1.18",
   "description": "A React primitive for building slim progress bars.",
   "type": "commonjs",
   "exports": {
@@ -118,7 +118,7 @@
     "react-dom": "19.3.1",
     "shx": "0.4.0",
     "size-limit": "14.3.0",
-    "ts-jest": "29.4.15",
+    "ts-jest": "29.4.16",
     "tsdown": "0.22.14",
     "typescript": "5.9.3",
     "typescript-eslint": "8.77.0"
