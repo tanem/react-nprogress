@@ -20,10 +20,16 @@ for (const version of versions) {
 
   console.log(`Starting React ${version} tests`)
 
-  execSync('npm i --no-package-lock --quiet --no-progress', {
-    cwd: dir,
-    stdio: 'inherit',
-  })
+  // These installs have no lock file, and npm doesn't read the root .npmrc from
+  // here, so the minimum release age has to be passed explicitly. Keep it in
+  // step with .npmrc.
+  execSync(
+    'npm i --no-package-lock --min-release-age=3 --quiet --no-progress',
+    {
+      cwd: dir,
+      stdio: 'inherit',
+    },
+  )
 
   try {
     execSync(
