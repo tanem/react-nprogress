@@ -1,34 +1,7 @@
 {
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:js-lib",
-    ":rebaseStalePrs",
-    ":automergeAll",
-    ":label(internal)",
-    ":dependencyDashboard",
-    ":enableVulnerabilityAlerts",
-    "helpers:pinGitHubActionDigests"
-  ],
-  "ignorePaths": [
-    "**/node_modules/**",
-    "**/test/**",
-    "**/examples/**"
-  ],
-  "lockFileMaintenance": {
-    "description": "Renovate can't check the age of a full refresh, so a value here leaves the PR pending forever. npm enforces min-release-age from .npmrc instead.",
-    "enabled": true,
-    "minimumReleaseAge": null
-  },
-  "packageRules": [
-    {
-      "matchDepTypes": ["dependencies"],
-      "rangeStrategy": "bump"
-    }
-  ],
-  "minimumReleaseAge": "3 days",
-  "osvVulnerabilityAlerts": true,
-  "toolSettings": {
-    "description": "Let security updates past min-release-age in .npmrc, which would otherwise block a fix less than three days old.",
-    "minimumReleaseAgeExcludeSecurityUpdates": true
-  },
-  "dependencyDashboardOSVVulnerabilitySummary": "all"
+    "github>tanem/renovate-config",
+    "github>tanem/renovate-config:library"
+  ]
 }
