@@ -16,5 +16,5 @@
     "target": "esnext"
   },
   "exclude": ["coverage", "dist", "node_modules"],
-  "include": ["src", "test", "tsdown.config.mts"]
+  "include": ["playwright.config.ts", "src", "test", "tsdown.config.mts"]
 }

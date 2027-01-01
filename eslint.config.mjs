@@ -9,7 +9,13 @@ import tseslint from 'typescript-eslint'
 
 export default tseslint.config(
   {
-    ignores: ['**/.next/', '**/coverage/', '**/dist/', '**/node_modules/'],
+    ignores: [
+      '**/.next/',
+      '**/coverage/',
+      '**/dist/',
+      '**/node_modules/',
+      'verify-results/',
+    ],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,
@@ -37,7 +43,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ['**/*.js'],
+    files: ['**/*.js', 'scripts/*.mjs'],
     languageOptions: {
       globals: {
         ...globals.node,
