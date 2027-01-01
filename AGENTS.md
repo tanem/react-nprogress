@@ -53,7 +53,7 @@ Their platform dependencies (vite, @vitejs/plugin-react, next, typescript, @type
 
 Other example dependencies, such as `@mui/material` and `react-router-dom`, are not governed by the templates. Update them as needed, and test on CodeSandbox before merging.
 
-Before a release that changes packaging, smoke-test the examples against the tarball rather than the registry: `npm run build && npm pack` at the repo root, point each example's `@tanem/react-nprogress` dependency at the tarball, clean-install so it wins over any stale `node_modules`, then run the example and drive its progress bar in a browser. The Next examples also need `next build && next start`, since they resolve the CJS entry on the server. Restore the `"latest"` pin afterwards.
+Before opening a PR that touches `src/`, `examples/`, dependencies or the build, follow `.claude/skills/verify-react-nprogress/SKILL.md`, which checks the examples in a real browser against the packed tarball rather than the registry.
 
 `next-env.d.ts` in the Next examples is deliberately untracked: `next dev` and `next build` write different contents into it.
 

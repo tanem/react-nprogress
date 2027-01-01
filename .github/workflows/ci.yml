@@ -29,3 +29,29 @@ jobs:
           fail_ci_if_error: true
           files: ./coverage/lcov.info
           token: ${{ secrets.CODECOV_TOKEN }}
+  # Opens every example in a browser, against this commit's build. The examples
+  # have no lock files, so this runs unpinned third-party code: keep secrets and
+  # write permissions out of the job.
+  examples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # No npm cache: the `ci` job would restore whatever this one had saved.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: '.nvmrc'
+          package-manager-cache: false
+      - run: npm ci
+      - run: npx --no-install playwright install --with-deps --only-shell chromium
+      - run: npm run verify
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: verify-results
+          path: verify-results
+          if-no-files-found: ignore
