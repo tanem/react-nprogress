@@ -154,7 +154,14 @@ const Fade: FC<
       // purposes.
       timeout={1200}
     >
-      <div ref={nodeRef}>{children}</div>
+      <div
+        ref={nodeRef}
+        // Positioned so that the `z-index` in `.fade-enter` applies. Without
+        // it, the outgoing route covers the incoming one for the whole fade.
+        style={styles.fill}
+      >
+        {children}
+      </div>
     </CSSTransition>
   )
 }
