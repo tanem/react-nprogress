@@ -1,5 +1,6 @@
 import fs from 'fs'
 import path from 'path'
+import ts from 'typescript'
 
 const distDir = path.join(process.cwd(), 'dist')
 
@@ -47,12 +48,22 @@ describe('declaration files', () => {
     expect(declarationFiles.length).toBeGreaterThan(0)
   })
 
-  it.each(declarationFiles)('%s should export the public API', (file) => {
-    const contents = fs.readFileSync(path.join(distDir, file), 'utf8')
-    const exported = (contents.match(/export\s*\{[^}]*\}/g) ?? []).join(' ')
+  // Resolved by TypeScript rather than matched as text, because a declaration
+  // can be exported inline or from a list, and is exported implicitly when the
+  // file has no list at all.
+  it.each(declarationFiles)('%s should export only the public API', (file) => {
+    const filePath = path.join(distDir, file)
+    const program = ts.createProgram([filePath], { noLib: true, types: [] })
+    const checker = program.getTypeChecker()
+    const module = checker.getSymbolAtLocation(program.getSourceFile(filePath)!)
+    const exported = checker.getExportsOfModule(module!)
+    // Leaves out anything exported only as a type.
+    const values = checker.getPropertiesOfType(checker.getTypeOfSymbol(module!))
 
-    for (const name of publicNames) {
-      expect(exported).toMatch(new RegExp(`\\b${name}\\b`))
-    }
+    expect(exported.map(({ name }) => name).sort()).toEqual(publicNames)
+    expect(values.map(({ name }) => name).sort()).toEqual([
+      'NProgress',
+      'useNProgress',
+    ])
   })
 })
